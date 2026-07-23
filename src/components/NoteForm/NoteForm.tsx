@@ -21,6 +21,7 @@ export default function NoteForm({ onSubmit, onCancel }: NoteFormProps) {
     mutationFn: (body: NoteFormValue) => createNote(body),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
+      onSubmit();
     },
   });
   const fieldId = useId();
@@ -28,7 +29,6 @@ export default function NoteForm({ onSubmit, onCancel }: NoteFormProps) {
     values: NoteFormValue,
     actions: FormikHelpers<NoteFormValue>,
   ) => {
-    onSubmit()
     actions.resetForm();
     mutation.mutate(values);
   };
