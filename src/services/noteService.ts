@@ -22,13 +22,13 @@ export async function fetchNotes(config: {
   return response.data;
 }
 export async function createNote(body: NoteFormValue) {
-  const response = await axios.post("/notes", body, {
+  const response = await axios.post<Note>("/notes", body, {
     headers: { Authorization: API_KEY },
   });
   return response.data;
 }
 export async function deleteNote(id: string) {
-  const response = await axios.delete(`/notes/${id}`, {
+  const response = await axios.delete<Note>(`/notes/${id}`, {
 
     headers: { Authorization: API_KEY },
   });

@@ -1,10 +1,10 @@
 import type { Note } from "../../types/note";
 import css from "./NoteList.module.css";
-interface NodeListProps {
+interface NoteListProps {
   notes: Note[];
-  onBtnClick: (id: string) => void
+  onBtnClick: (id:string) => void
 }
-export default function NoteList({notes,onBtnClick}: NodeListProps) {
+export default function NoteList({notes,onBtnClick}: NoteListProps) {
  return (
     <ul className={css.list}>
       {notes.map((note) => (

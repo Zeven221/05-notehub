@@ -4,7 +4,8 @@ import { useId } from "react";
 import * as Yup from "yup";
 import type { NoteFormValue } from "../../types/note";
 interface NoteFormProps {
-    onSubmit: (info: NoteFormValue) => void
+    onSubmit: (body: NoteFormValue) => void,
+    onCancel: () => void
 }
 
 const initialValues: NoteFormValue = {
@@ -12,7 +13,7 @@ const initialValues: NoteFormValue = {
   tag: "Todo",
   content: "",
 };
-export default function NoteForm({onSubmit}: NoteFormProps) {
+export default function NoteForm({onSubmit, onCancel}: NoteFormProps) {
   const fieldId = useId();
   const handleSubmit = (
     values: NoteFormValue,
@@ -70,7 +71,7 @@ export default function NoteForm({onSubmit}: NoteFormProps) {
         </div>
 
         <div className={css.actions}>
-          <button type="button" className={css.cancelButton}>
+          <button type="button" className={css.cancelButton} onClick={onCancel}>
             Cancel
           </button>
           <button type="submit" className={css.submitButton} disabled={false}>

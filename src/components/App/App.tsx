@@ -1,14 +1,14 @@
 import { useState } from "react";
-import {createNote, deleteNote, fetchNotes} from "../../services/noteServices";
+import {createNote, deleteNote, fetchNotes} from "../../services/noteService";
 import NoteList from "../NoteList/NoteList";
 import css from "./App.module.css";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import Pagination from "../Pagination/Pagination";
 import NotesModal from "../Modal/Modal";
 import SearchBox from "../SearchBox/SearchBox";
 import NoteForm from "../NoteForm/NoteForm";
 import type { NoteFormValue } from "../../types/note";
-
+import { useDebouncedCallback } from 'use-debounce';
 function App() {
   const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,6 +17,7 @@ function App() {
   const { data, isSuccess } = useQuery({
     queryKey: ["notes", currentPage, search],
     queryFn: () => fetchNotes({ page: currentPage, perPage: 12, search }),
+    placeholderData: keepPreviousData
   });
   const mutation = useMutation({
     mutationFn: (body: NoteFormValue) => createNote(body),
@@ -37,10 +38,10 @@ function App() {
   const setModalMenuOpen = () => {
     setIsModalOpen(true);
   };
-  const handleSeach = (search: string) => {
-    setSearch(search);
+  const handleSeach = useDebouncedCallback((search: string) => {
+        setSearch(search);
     setCurrentPage(1);
-  };
+  },500);
   const handleSubmit = (info: NoteFormValue) => {
     setModalMenuClose()
     mutation.mutate(info);
@@ -53,7 +54,7 @@ function App() {
       {isModalOpen && (
         <NotesModal
           onClose={setModalMenuClose}
-          children={<NoteForm onSubmit={handleSubmit}></NoteForm>}
+          children={<NoteForm onSubmit={handleSubmit} onCancel={setModalMenuClose}></NoteForm>}
         ></NotesModal>
       )}
       <header className={css.toolbar}>
