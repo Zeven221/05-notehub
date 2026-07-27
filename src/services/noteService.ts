@@ -15,7 +15,7 @@ export async function fetchNotes(config: {
     params: {
       page: config.page,
       perPage: config.perPage,
-      search: config.search,
+      ...(config.search !== '' && {search: config.search})
     },
     headers: { Authorization: API_KEY },
   });
